@@ -176,7 +176,6 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     font-feature-settings: "ss01" 1;
-    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -231,18 +230,28 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
-/* scroll reveal */
+/* scroll reveal — CSS only, no JS or extra compositor layers */
 .dt-reveal {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  transition:
-    opacity var(--dur-4) var(--ease-out),
-    transform var(--dur-4) var(--ease-out);
-  will-change: opacity, transform;
-}
-.dt-reveal[data-visible="true"] {
   opacity: 1;
-  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dt-reveal {
+      animation: dt-reveal-in 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+  }
+}
+@keyframes dt-reveal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* marquee */
@@ -300,7 +309,7 @@
   .dt-reveal {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
+    animation: none !important;
   }
   .dt-marquee {
     animation: none !important;

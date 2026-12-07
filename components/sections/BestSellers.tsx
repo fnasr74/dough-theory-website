@@ -31,7 +31,7 @@ export function BestSellers() {
 
         <ol className="mt-12 border-t border-cream/15">
           {bestSellers.map((product, i) => (
-            <Reveal key={product.slug} delay={i * 60}>
+            <Reveal key={product.slug}>
               <li className="group border-b border-cream/15">
                 <div className="flex items-center gap-4 py-5 sm:gap-7 sm:py-6">
                   <span className="w-6 shrink-0 font-mono text-[0.625rem] tracking-[0.18em] text-cream/60">

@@ -424,7 +424,7 @@ export default function DesignSystemPage() {
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {products.map((product, i) => (
-              <Reveal key={product.slug} delay={i * 70}>
+              <Reveal key={product.slug}>
                 <ProductCard product={product} priority={i < 2} />
               </Reveal>
             ))}
@@ -512,9 +512,10 @@ export default function DesignSystemPage() {
                 Slow on purpose.
               </h2>
               <p className="mt-5 max-w-[46ch] text-body leading-relaxed text-cream/70">
-                Content rises 16px and fades in once, over 520ms. Cards lift, photos
-                scale. Nothing bounces, nothing loops. Every transition is disabled
-                under <span className="font-mono text-cream/90">prefers-reduced-motion</span>.
+                Content rises 16px and fades in once as it enters the viewport — a
+                CSS scroll-driven animation, no JavaScript. Cards lift, photos scale.
+                Nothing bounces, nothing loops. Every transition is disabled under{" "}
+                <span className="font-mono text-cream/90">prefers-reduced-motion</span>.
               </p>
               <div className="mt-8 flex flex-wrap gap-2">
                 <Tag tone="cream">dur-1 140ms</Tag>
@@ -525,14 +526,14 @@ export default function DesignSystemPage() {
             </div>
 
             <div className="space-y-3">
-              {[0, 90, 180].map((delay, i) => (
-                <Reveal key={delay} delay={delay}>
+              {[0, 1, 2].map((n) => (
+                <Reveal key={n}>
                   <div className="flex items-center justify-between rounded-[var(--r-lg)] border border-cream/15 bg-cream/5 px-5 py-4">
                     <span className="font-display text-h4 text-cream">
-                      Reveal {String(i + 1).padStart(2, "0")}
+                      Reveal {String(n + 1).padStart(2, "0")}
                     </span>
                     <span className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-cream/50">
-                      +{delay}ms
+                      on scroll
                     </span>
                   </div>
                 </Reveal>

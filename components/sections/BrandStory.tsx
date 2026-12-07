@@ -63,8 +63,8 @@ export function BrandStory() {
             </Reveal>
 
             <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-line-strong/40 pt-8">
-              {steps.map((step, i) => (
-                <Reveal key={step.n} delay={i * 70}>
+              {steps.map((step) => (
+                <Reveal key={step.n}>
                   <p className="font-mono text-[0.5625rem] uppercase tracking-[0.18em] text-cocoa/80">
                     {step.n}
                   </p>
@@ -76,7 +76,7 @@ export function BrandStory() {
               ))}
             </div>
 
-            <Reveal delay={120}>
+            <Reveal>
               <Button href="#featured" variant="outline" className="mt-9">
                 Taste the theory
               </Button>

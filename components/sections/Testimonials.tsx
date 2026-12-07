@@ -59,8 +59,8 @@ export function Testimonials() {
         />
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {reviews.map((review, i) => (
-            <Reveal key={review.name} delay={i * 80}>
+          {reviews.map((review) => (
+            <Reveal key={review.name}>
               <figure
                 className={`flex h-full flex-col justify-between gap-8 rounded-[var(--r-xl)] border p-7 ${
                   review.highlight

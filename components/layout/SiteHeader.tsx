@@ -58,7 +58,7 @@ export function SiteHeader() {
       </div>
 
       <header
-        className={`sticky top-0 z-50 border-b bg-cream/85 backdrop-blur-md transition-[border-color,box-shadow] duration-[var(--dur-2)] ${
+        className={`sticky top-0 z-50 border-b bg-cream transition-[border-color,box-shadow] duration-[var(--dur-2)] sm:bg-cream/85 sm:backdrop-blur-md ${
           scrolled ? "border-line shadow-[var(--sh-xs)]" : "border-transparent"
         }`}
       >

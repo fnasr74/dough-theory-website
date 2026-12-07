@@ -21,7 +21,7 @@ export function Hero() {
               <Eyebrow>Est. 2026 — Cairo</Eyebrow>
             </Reveal>
 
-            <Reveal delay={60}>
+            <Reveal>
               <h1 className="mt-6 font-display text-display leading-[0.88] tracking-[-0.035em]">
                 Not every
                 <br />
@@ -31,7 +31,7 @@ export function Hero() {
               </h1>
             </Reveal>
 
-            <Reveal delay={120}>
+            <Reveal>
               <p className="mt-7 max-w-[42ch] text-body-lg leading-relaxed text-muted">
                 Forty-eight hours of cold fermentation, glazes made in-house every
                 morning, and a counter that changes with the season. Baked at eight,
@@ -39,7 +39,7 @@ export function Hero() {
               </p>
             </Reveal>
 
-            <Reveal delay={180}>
+            <Reveal>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Button href="#featured" size="lg">
                   Shop now
@@ -56,7 +56,7 @@ export function Hero() {
               </div>
             </Reveal>
 
-            <Reveal delay={240}>
+            <Reveal>
               <dl className="mt-12 flex flex-wrap gap-x-12 gap-y-6 border-t border-line pt-6">
                 {stats.map((stat) => (
                   <div key={stat.label}>
@@ -72,7 +72,7 @@ export function Hero() {
             </Reveal>
           </div>
 
-          <Reveal delay={120} className="relative">
+          <Reveal className="relative">
             <div className="relative overflow-hidden rounded-[var(--r-2xl)] border border-line bg-sand">
               <Image
                 src="/images/hero-box.jpg"
@@ -116,7 +116,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={280}>
+        <Reveal>
           <div className="mt-10 flex flex-wrap items-center gap-2 sm:mt-14">
             <Tag tone="ink">Signature</Tag>
             <Tag tone="strawberry">Seasonal</Tag>

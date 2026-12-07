@@ -110,6 +110,10 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
+
+        <p className="border-t border-cream/10 pb-6 pt-5 text-center font-mono text-[0.5rem] uppercase tracking-[0.16em] text-cream/50">
+          Site made by <span className="text-cream/80">FarisNasr</span>
+        </p>
       </Container>
     </footer>
   );
