@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ComponentPropsWithoutRef, MouseEventHandler, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "accent" | "outline" | "ghost";
@@ -13,11 +13,14 @@ type BaseProps = {
 };
 
 type ButtonAsButton = BaseProps &
-  Omit<ComponentPropsWithoutRef<"button">, "className" | "children"> & {
+  Omit<ComponentPropsWithoutRef<"button">, keyof BaseProps | "href"> & {
     href?: undefined;
   };
 
-type ButtonAsLink = BaseProps & { href: string; onClick?: () => void };
+type ButtonAsLink = BaseProps & {
+  href: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
+};
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
@@ -50,18 +53,18 @@ export function Button({
   const classes = cn(base, variants[variant], sizes[size], className);
 
   if ("href" in rest && typeof rest.href === "string") {
+    const linkRest = rest as ButtonAsLink;
     return (
-      <Link href={rest.href} onClick={rest.onClick} className={classes}>
+      <Link href={linkRest.href} onClick={linkRest.onClick} className={classes}>
         {children}
       </Link>
     );
   }
 
-  const buttonProps: Record<string, unknown> = { ...rest };
-  delete buttonProps.href;
+  const buttonRest = rest as Omit<ButtonAsButton, keyof BaseProps>;
 
   return (
-    <button className={classes} {...(buttonProps as ComponentPropsWithoutRef<"button">)}>
+    <button {...buttonRest} className={classes}>
       {children}
     </button>
   );
